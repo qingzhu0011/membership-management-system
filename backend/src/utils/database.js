@@ -7,9 +7,9 @@ class Database {
   constructor() {
     this.db = new sqlite3.Database(dbPath, (err) => {
       if (err) {
-        console.error('数据库连接失败:', err);
+        console.error('[错误] 数据库连接失败:', err);
       } else {
-        console.log('数据库连接成功');
+        console.log('[成功] 数据库连接成功');
         this.initTables();
       }
     });
@@ -99,7 +99,7 @@ class Database {
       )
     `);
 
-    console.log('数据表初始化完成');
+    console.log('[成功] 数据表初始化完成');
   }
 
   query(sql, params = []) {
